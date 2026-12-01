@@ -1,4 +1,4 @@
-const SHELL='pokemor-shell-v4', DATA='pokemor-data-v1';
+const SHELL='pokemor-shell-v5', DATA='pokemor-data-v1';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==SHELL&&x!==DATA).map(x=>caches.delete(x)))));self.clients.claim()});
