@@ -25,7 +25,7 @@ function App(){
  useEffect(()=>{if('serviceWorker'in navigator)navigator.serviceWorker.register('/pokemon/sw.js').catch(()=>{})},[])
  const vote=useCallback(dir=>{if(busy.current)return;busy.current=true;save({...state,v:{...state.v,[state.i]:dir},i:state.i+1});setTimeout(()=>{busy.current=false},250)},[state,save])
  const notify=t=>{setToast(t);setTimeout(()=>setToast(''),2200)}
- const ids=useMemo(()=>Array.from({length:TOTAL},(_,i)=>i+1).filter(id=>(tab==='all'||(tab==='1'?state.v[id]===1:state.v[id]===0))&&(filter==='all'||genIndex(id)===Number(filter))&&(!search||String(id).includes(search)||cache.get(id)?.then)),[state,tab,filter,search])
+ const ids=useMemo(()=>Array.from({length:TOTAL},(_,i)=>i+1).filter(id=>(tab==='all'||(tab==='1'?state.v[id]===1:state.v[id]===0))&&(filter==='all'||genIndex(id)===Number(filter))),[state,tab,filter,search])
  const visibleIds=useMemo(()=>search?ids.filter(id=>String(id).includes(search)):ids,[ids,search])
  const reset=()=>{if(confirm('¿Borrar todos tus votos y empezar de nuevo?')){save({i:1,v:{},g:1});setView('deck');setTab('all');setFilter('all')}}
  const copyText=async()=>{try{await navigator.clipboard.writeText(`Mi Pokédex Pokémon · ${liked} favoritos · ${seen}/${TOTAL} vistos\nhttps://shonydev.github.io/pokemon/`);notify('Resumen copiado')}catch{notify('No se pudo copiar')}}
