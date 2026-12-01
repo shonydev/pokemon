@@ -1,6 +1,6 @@
 {
-  "name": "¿Con amor? Pokémon",
-  "short_name": "¿Con amor?",
+  "name": "Pokémon",
+  "short_name": "Pokémon",
   "description": "Desliza todos los Pokémon: derecha si fue hecho con amor, izquierda si no.",
   "start_url": "./index.html",
   "scope": "./",
