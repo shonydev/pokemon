@@ -55,3 +55,52 @@ button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,sele
 .hero-feature-copy small{font-size:7px;letter-spacing:.14em;font-weight:900;color:#998ba5}
 .pokemon-card{cursor:pointer}
 .pokemon-card:focus-visible{outline:3px solid #ee668b;outline-offset:4px}
+
+/* iPhone / compact mobile layout */
+.app-shell{padding-top:max(13px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+@media(max-width:600px){
+ .app-shell{padding-left:16px;padding-right:16px}
+ .topbar{height:48px;margin-bottom:12px}
+ .hero-bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 78px;gap:9px}
+ .hero-copy{grid-column:1/-1;grid-row:1;min-height:204px;padding:20px 20px 17px}
+ .hero-copy h1{font-size:36px;margin:12px 0 7px}
+ .hero-copy>p{max-width:290px;font-size:11px}
+ .hero-progress{margin-top:16px}
+ .hero-art{display:none}
+ .stat-tile{min-width:0;min-height:78px;padding:11px 13px}
+ .stat-fav{grid-column:1;grid-row:2}
+ .stat-seen{display:flex;grid-column:2;grid-row:2;background:#e9e4f5}
+ .stat-gen{display:none}
+ .stat-tile strong{font-size:23px}
+ .stat-tile>span:last-child{font-size:7px;letter-spacing:.11em}
+ .view-tabs{margin:17px 0 18px;position:sticky;top:0;z-index:8;background:#f5f2f8;padding-top:5px}
+ .view-tabs button{flex:1;justify-content:center;padding:10px 4px 12px;font-size:12px}
+ .explore-layout{width:100%}
+ .section-intro{margin:8px 0 12px;align-items:center}
+ .section-intro h2{font-size:25px}
+ .dex-counter{font-size:18px}
+ .swipe-stage{height:clamp(330px,48svh,430px);min-height:330px}
+ .pokemon-card{padding:14px 15px 15px;display:flex;min-height:0}
+ .card-meta{flex:0 0 auto}
+ .card-art-wrap{flex:1 1 auto;min-height:0;overflow:hidden;margin:2px 0}
+ .card-pokemon{width:min(74%,250px);height:90%;max-height:100%;object-fit:contain}
+ .card-info{flex:0 0 auto;position:relative;z-index:2;background:#fff;padding-top:5px}
+ .card-info h3{font-size:25px;line-height:1.05;margin:0}
+ .card-info>p{font-size:10px;margin:3px 0 7px}
+ .card-info .type-row{min-height:25px}
+ .vote-controls{margin:13px 0 12px;gap:20px}
+ .vote-controls button{width:54px;height:54px;border-radius:17px}
+ .vote-controls>span{font-size:7px}
+ .generation-note{min-height:64px;padding:10px 12px}
+ .generation-note b{font-size:10px}
+ .generation-note small{font-size:8px}
+ .app-footer{padding-top:22px}
+}
+@media(max-width:380px){
+ .app-shell{padding-left:12px;padding-right:12px}
+ .hero-copy{min-height:194px;padding:17px}
+ .hero-copy h1{font-size:33px}
+ .swipe-stage{height:clamp(315px,46svh,390px);min-height:315px}
+ .vote-controls{gap:13px}
+ .generation-count{font-size:7px}
+}
