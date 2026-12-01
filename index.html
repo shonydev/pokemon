@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>¿Con amor?</title>
+<title>Pokémon</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" content="#efe6f7">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="¿Con amor?">
+<meta name="apple-mobile-web-app-title" content="Pokémon">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{--bg:#efe6f7;--ink:#2b1636;--soft:#7a6a86;--card:#fff;--love:#e0245e;--nope:#4f5f86;--r:28px}
@@ -175,6 +175,9 @@ const store={
   }
 };
 const save=()=>store.commit(()=>{});
+// Último respaldo al abandonar la página o pasar la PWA a segundo plano.
+addEventListener('pagehide',save);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
 const $=s=>document.querySelector(s), main=$('#main');
 const genOf=id=>GENS.findIndex(g=>id>=g[0]&&id<=g[1]);
 const cache={};
@@ -232,7 +235,10 @@ function fly(c,dir,from=0){
   c.style.transition='transform .28s ease-in';
   c.style.transform=`translateX(${dir*window.innerWidth}px) rotate(${dir*24}deg)`;
   const st=c.querySelector(dir>0?'.stamp.l':'.stamp.n');st.style.opacity=1;
-  setTimeout(()=>{store.commit(state=>{state.v[id]=dir>0?1:0;state.i=id+1});busy=false;render()},260);
+  // Persistir el voto y el avance antes de terminar la animación: si se cierra la app
+  // inmediatamente después del toque, la próxima apertura continúa en el Pokémon siguiente.
+  store.commit(state=>{state.v[id]=dir>0?1:0;state.i=id+1});
+  setTimeout(()=>{busy=false;render()},260);
 }
 document.addEventListener('keydown',e=>{
   const t=document.querySelector('.card:not(.under)');if(!t)return;
