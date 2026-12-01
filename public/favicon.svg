@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><clipPath id="ball"><circle cx="32" cy="32" r="27"/></clipPath></defs>
+  <circle cx="32" cy="32" r="29" fill="#21152f"/>
+  <g clip-path="url(#ball)">
+    <path fill="#f04462" d="M0 0h64v32H0z"/>
+    <path fill="#fff" d="M0 32h64v32H0z"/>
+    <path fill="#21152f" d="M0 27h64v10H0z"/>
+  </g>
+  <circle cx="32" cy="32" r="8.5" fill="#fff" stroke="#21152f" stroke-width="5"/>
+  <circle cx="32" cy="32" r="3.8" fill="#fff"/>
+  <circle cx="32" cy="32" r="27" fill="none" stroke="#21152f" stroke-width="4"/>
+</svg>

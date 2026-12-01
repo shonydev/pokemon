@@ -1,0 +1,25 @@
+{
+  "name": "Pokémon",
+  "short_name": "Pokémon",
+  "description": "Deslizá todos los Pokémon: derecha si fue hecho con amor, izquierda si no.",
+  "start_url": "/pokemon/",
+  "scope": "/pokemon/",
+  "display": "standalone",
+  "background_color": "#f4f0fb",
+  "theme_color": "#f4f0fb",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/pokemon/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pokemon/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
