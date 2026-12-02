@@ -171,7 +171,7 @@ button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,sele
 .love-button:hover{filter:brightness(1.04)}
 .love-button:active{transform:scale(.985)}
 .love-button:focus-visible,.skip-link:focus-visible{outline:3px solid #21172f;outline-offset:4px}
-.love-button svg{width:21px;height:21px;fill:currentColor;stroke:currentColor;stroke-width:1.8}
+.love-button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;transition:fill .2s ease,transform .2s ease}.love-button.is-liked svg{fill:currentColor}
 .love-button-pop svg{animation:heart-pop .25s ease-in-out}
 .love-button:disabled{cursor:default}
 .skip-link{border:0;background:none;padding:4px 12px;color:#a69bad;font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
