@@ -149,3 +149,17 @@ button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,sele
  .hero-bento{order:2;margin-top:22px}
  .app-footer{order:3}
 }
+
+/* Give the Pokémon artwork the full card: never crop the sprite on iPhone */
+@media(max-width:600px){
+ .swipe-stage{height:clamp(440px,60svh,570px);min-height:440px}
+ .pokemon-card{height:100%;min-height:0;overflow:visible}
+ .card-art-wrap{flex:1 1 auto;min-height:240px;overflow:visible;display:flex;align-items:center;justify-content:center;margin:0}
+ .card-pokemon{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
+ .card-info{flex:0 0 auto}
+}
+@media(max-width:380px){
+ .swipe-stage{height:clamp(420px,58svh,530px);min-height:420px}
+ .card-art-wrap{min-height:220px}
+ .card-pokemon{width:100%;height:100%;object-fit:contain}
+}
