@@ -44,7 +44,6 @@ function App(){
    </section>
    <nav className="view-tabs"><button className={view==='deck'?'active':''} onClick={()=>setView('deck')}><Icon name="spark"/> Explorar</button><button className={view==='collection'?'active':''} onClick={()=>setView('collection')}><Icon name="grid"/> Mi colección <span>{liked}</span></button></nav>
    {view==='deck'?state.i<=TOTAL?<section className="explore-layout">
-    <div className="section-intro"><div><span className="eyebrow">SIGUIENTE ENCUENTRO</span><h2>¿Te gusta?</h2></div><span className="dex-counter">{String(state.i).padStart(3,'0')} <i>/ 1025</i></span></div>
     <div className="swipe-stage"><PokemonCard key={state.i} id={state.i} onVote={vote} onDetails={setDetail}/></div>
     <div className="vote-controls"><button className="vote-no" onClick={()=>vote(0)} aria-label="No me gusta">×</button><span>DESLIZÁ PARA ELEGIR</span><button className="vote-yes" onClick={()=>vote(1)} aria-label="Me gusta"><Icon name="heart"/></button></div>
     <div className="generation-note"><span className="generation-symbol">G{gen.number}</span><div><b>Generación {gen.number} · {gen.region}</b><small>Tu viaje continúa por la Pokédex nacional</small></div><span className="generation-count">{Math.max(0,state.i-GENS[gen.number-1][0]+1)} / {GENS[gen.number-1][1]-GENS[gen.number-1][0]+1}</span></div>
