@@ -104,3 +104,14 @@ button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,sele
  .vote-controls{gap:13px}
  .generation-count{font-size:7px}
 }
+
+/* Mobile hierarchy: the current Pokémon encounter is the primary content */
+@media(max-width:600px){
+ .app-shell{display:flex;flex-direction:column}
+ .topbar{order:0;width:100%}
+ .explore-layout{order:1}
+ .view-tabs{order:2;width:100%}
+ .collection-view{order:1;width:100%}
+ .hero-bento{order:3;width:100%;margin-top:24px}
+ .app-footer{order:4;width:100%}
+}
