@@ -180,3 +180,7 @@ button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,sele
 @keyframes card-love-exit{to{transform:translateX(115%) rotate(9deg);opacity:0}}
 @media(max-width:600px){.love-controls{margin-top:12px;padding-bottom:max(28px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.love-button-pop svg,.pokemon-card-exit{animation:none!important}}
+
+
+/* Orden explícito en móvil: primero la carta, después las acciones */
+@media(max-width:600px){.explore-layout .swipe-stage{order:1}.explore-layout .love-controls{order:2}}
