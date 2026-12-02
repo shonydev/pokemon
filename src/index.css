@@ -115,3 +115,17 @@ button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,sele
  .hero-bento{order:3;width:100%;margin-top:24px}
  .app-footer{order:4;width:100%}
 }
+
+/* The encounter is the first meaningful thing on screen; dashboard moves below */
+@media(max-width:600px){
+ .topbar{order:0;margin-bottom:8px;height:40px}
+ .top-pill{display:none}
+ .explore-layout{order:1}
+ .view-tabs{order:2;position:static;margin:18px 0 12px}
+ .hero-bento{order:3;margin-top:8px}
+ .hero-copy{min-height:155px}
+ .hero-copy h1{font-size:32px;margin:8px 0 5px}
+ .hero-copy>p{font-size:10px;line-height:1.4}
+ .hero-progress{margin-top:9px}
+ .hero-progress small{font-size:8px}
+}
